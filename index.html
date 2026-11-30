@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FisioMind — Seu corpo fala. Você escuta?</title>
+  <style>
+/* ==========================================
+   1. VARIÁVEIS DE DESIGN (MODO ESCURO - PRETO E VERDE)
+   ========================================== */
+:root {
+  --bg-deep: #0a0f0d;        /* Preto com um toque sutil de verde escuro */
+  --bg-card: #121a16;        /* Fundo dos cartões (cinza-esverdeado muito escuro) */
+  --bg-light: #18241f;       /* Superfícies intermediárias */
+  
+  --green-primary: #00ff66;  /* Verde neon vibrante para destaque */
+  --green-dark: #00cc52;     /* Verde um pouco mais fechado para hover */
+  --green-muted: #1b4d3e;    /* Verde musgo escuro para detalhes e bordas */
+  
+  --text-main: #ffffff;      /* Letras brancas */
+  --text-muted: #a3b8b0;     /* Texto secundário (cinza claro esverdeado) */
+  
+  --border-color: #22382e;   /* Bordas sutis */
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 255, 102, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 255, 102, 0.1);
+  --transition: all 0.3s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  line-height: 1.6;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+}
+
+
+
+/* ==========================================
+   2. ESTRUTURA E CONTAINERS
+   ========================================== */
+.container {
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+section {
+  padding: 80px 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0.85;
+  transform: translateY(15px);
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1.01);
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.eyebrow, .kicker {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--green-primary);
+  margin-bottom: 8px;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* ==========================================
+   3. LAYOUT DAS SEÇÕES COM IMAGEM (GRID RESPONSIVO)
+   ========================================== */
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.section-image-wrapper {
+  width: 100%;
+}
+
+.section-image {
+  width: 100%;
+  max-width: 500px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  display: block;
+  filter: brightness(85%);
+  transition: var(--transition);
+}
+
+
+/* Inversão para seções com .section-reverse (ex: Postura e Vídeo) */
+@media (min-width: 769px) {
+  .section-reverse .section-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .section-reverse .section-image-wrapper {
+    order: 1;
+  }
+  
+  .section-reverse .section-text {
+    order: 2;
+    text-align: left;
+  }
+}
+
+/* ==========================================
+   4. BOTÕES E COMPONENTES
+   ========================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--green-primary);
+  color: #0a0f0d;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--green-primary);
+  border: 2px solid var(--green-primary);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(0, 255, 102, 0.1);
+}
+
+/* ==========================================
+   5. HEADER E NAVEGAÇÃO
+   ========================================== */
+header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(10, 15, 13, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  padding: 16px 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--green-primary);
+  text-decoration: none;
+}
+
+.navlinks {
+  display: flex;
+  gap: 24px;
+}
+
+.navlinks a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.navlinks a:hover {
+  color: var(--green-primary);
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Ícones da Navegação (Máscaras CSS) */
+.nav-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: #ffffff; /* Branco padrão */
+  vertical-align: middle;
+  margin-left: 6px;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: var(--transition);
+}
+
+.navlinks a:hover .nav-icon,
+.navlinks a:active .nav-icon,
+.navlinks a.active .nav-icon {
+  filter: invert(68%) sepia(85%) saturate(2250%) hue-rotate(93deg) brightness(105%) contrast(105%);
+}
+
+/* Garante o layout limpo do painel e dos inputs */
+.panel {
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.icon-form {
+  -webkit-mask-image: url("assets/icons/avaliacao.svg");
+  mask-image: url("assets/icons/avaliacao.svg");
+  width: 15px;
+  margin-bottom: 5;
+}
+
+.icon-postura {
+  -webkit-mask-image: url("assets/icons/postura.svg");
+  mask-image: url("assets/icons/postura.svg");
+}
+
+.icon-pausa {
+  -webkit-mask-image: url("assets/icons/pausa.svg");
+  mask-image: url("assets/icons/pausa.svg");
+  margin-bottom: 2px;
+}
+
+.icon-equipe {
+  -webkit-mask-image: url("assets/icons/equipe.svg");
+  mask-image: url("assets/icons/equipe.svg");
+}
+
+/* Efeito ao passar o mouse (PC) ou tocar/ativar (Celular) */
+.navlinks a:hover .nav-icon,
+.navlinks a:active .nav-icon,
+.navlinks a.active .nav-icon {
+  background-color: var(--green-primary);
+}
+
+/* ==========================================
+   6. HERO SECTION
+   ========================================== */
+.hero {
+  background: radial-gradient(circle at 80% 20%, rgba(0, 255, 102, 0.08) 0%, transparent 50%), var(--bg-deep);
+  padding: 100px 0 80px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.hero h1 span {
+  color: var(--green-primary);
+}
+
+.hero h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.hero .actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.logo-card {
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.logo-top-card {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.logo-card img {
+  max-width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+/* ==========================================
+   7. CARTÕES E CARDS GRID
+   ========================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+/* ==========================================
+   8. SEÇÃO DE AVALIAÇÃO (QUIZ)
+   ========================================== */
+.evaluation {
+  background-color: var(--bg-deep);
+}
+
+.quiz {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+}
+
+.question {
+  margin-bottom: 24px;
+}
+
+.question strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.option, .scale button {
+  padding: 10px 18px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-light);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.option:hover, .scale button:hover {
+  border-color: var(--green-primary);
+  background-color: rgba(0, 255, 102, 0.05);
+}
+
+.option.selected, .scale button.selected {
+  background-color: var(--green-primary);
+  color: #0a0f0d;
+  border-color: var(--green-primary);
+  font-weight: 700;
+}
+
+.scale {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.scale button {
+  flex: 1;
+  min-width: 38px;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.result {
+  display: none;
+  margin-top: 32px;
+  padding: 24px;
+  background-color: var(--bg-light);
+  border-radius: var(--radius-md);
+  border-left: 5px solid var(--green-primary);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.result h3 {
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.tag {
+  background: var(--bg-deep);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-primary);
+  border: 1px solid var(--green-muted);
+}
+
+.notice {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* ==========================================
+   9. PAINÉIS E DUAS COLUNAS (SPLIT)
+   ========================================== */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.panel {
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.panel h3 {
+  color: var(--text-main);
+}
+
+.list {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.list li {
+  position: relative;
+  padding-left: 29px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.list li::before {
+  content: ""; 
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;  
+  height: 16px; 
+  background-color: var(--green-primary); 
+  -webkit-mask-image: url("assets/icons/estrela.svg");
+  mask-image: url("assets/icons/estrela.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* ==========================================
+   10. PAUSA 15 MINUTOS (TIMER)
+   ========================================== */
+.pause {
+  background-color: var(--bg-deep);
+}
+
+.phase {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--green-primary);
+  margin-bottom: 16px;
+}
+
+.timer {
+  font-size: 4rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-light);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: var(--green-primary);
+  transition: width 0.3s linear;
+}
+
+.pause .phase {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.pause .btn {
+  flex: 1;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   11. ESPAÇO DE VÍDEO
+   ========================================== */
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-color);
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================
+   12. EQUIPE
+   ========================================== */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.person {
+  background: var(--bg-card);
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.person::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--green-primary);
+  vertical-align: middle;
+  margin-right: 6px;
+  -webkit-mask-image: url("assets/icons/integrantes.svg");
+  mask-image: url("assets/icons/integrantes.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.person span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* ==========================================
+   13. RODAPÉ E BOTÃO VOLTAR AO TOPO
+   ========================================== */
+footer {
+  background-color: #050807;
+  color: var(--text-main);
+  padding: 40px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+footer small {
+  color: var(--text-muted);
+}
+
+.backtop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--green-primary);
+  color: #0a0f0d;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  z-index: 99;
+  font-weight: bold;
+}
+
+.backtop:hover {
+  background-color: var(--green-dark);
+}
+
+/* ==========================================
+   14. RESPONSIVIDADE (MOBILE)
+   ========================================== */
+@media (max-width: 768px) {
+  .menu {
+    display: block;
+  }
+
+  .navlinks {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-card);
+    flex-direction: column;
+    padding: 0 20px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.4s ease-in-out;
+  }
+
+  .navlinks.open {
+    max-height: 350px;
+    opacity: 1;
+    visibility: visible;
+    padding: 20px;
+  }
+
+  /* Esconde o card grande da logo no celular */
+  .logo-card {
+    display: none !important;
+  }
+
+  /* Ajusta o grid das sections com imagem para empilhar e centralizar no mobile */
+  .section-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .section-image-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Reversão de ordem no mobile para seções reversas (.section-reverse) */
+  .section-reverse .section-text {
+    order: 1;
+  }
+
+  .section-reverse .section-image-wrapper {
+    order: 2;
+  }
+
+  .hero-grid, .split {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero .actions {
+    flex-direction: column;
+  }
+
+  .quiz {
+    padding: 20px;
+  }
+
+  .options {
+    flex-direction: column;
+  }
+
+  .option {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Estado inicial dos elementos que terão o efeito */
+.fade-up {
+  opacity: 0.3;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Estado quando o elemento entra na tela (ativado pelo JS) */
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Atualize também a animação padrão das seções para combinar */
+section {
+  padding: 80px 0;
+}
+  </style>
+  <meta name="description" content="FisioMind — projeto Viver Ciências sobre postura, movimento, prevenção e consciência corporal no ambiente escolar.">
+</head>
+<body>
+  <!-- HEADER E NAVEGAÇÃO -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <img class="logo-top-card" src="assets/logo.png" alt="Logo FisioMind">
+        <span>FisioMind</span>
+      </a>
+      <button class="menu" onclick="toggleMenu()">Menu</button>
+<nav class="navlinks" id="navlinks">
+        <a href="#avaliacao"><img class="nav-icon icon-form" src="assets/avaliacao.svg" alt=""> Avaliação</a> 
+        <a href="#postura"><img class="nav-icon icon-postura" src="assets/postura.svg" alt=""> Postura</a>
+        <a href="#pausa"><img class="nav-icon icon-pausa" src="assets/pausa.svg" alt=""> Pausa 15 min</a>
+        <a href="#equipe"><img class="nav-icon icon-equipe" src="assets/equipe.svg" alt=""> Equipe</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="main-view">
+    
+    <!-- INÍCIO / HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Viver Ciências • Fisioterapia com Educação</span>
+          <h1>Fisio<span>Mind</span></h1>
+          <h2>"Seu corpo fala. Você escuta?"</h2>
+          <p>Um projeto de conscientização sobre postura, movimento, dores musculares e prevenção dentro do ambiente escolar — criado para transformar informação em pequenas mudanças de rotina.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#avaliacao">Começar avaliação</a>
+            <a class="btn btn-secondary" href="#proposta">Conheça nosso projeto</a>
+          </div>
+        </div>
+        <div class="logo-card">
+          <img src="assets/logo.png" alt="Logomarca FisioMind">
+          <br>
+          <small>Projeto educacional • Viver Ciências</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSTA -->
+    <section id="proposta">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-text">
+            <span class="eyebrow">Conceito</span>
+            <h2>O corpo também participa da aprendizagem.</h2>
+            <p>O FisioMind aproxima a fisioterapia do cotidiano escolar para estimular consciência corporal, ergonomia, movimento e prevenção de forma simples e participativa.</p>
+          </div>
+          <div class="section-image-wrapper">
+            <img class="section-image" src="assets/sections/conceito.jpg" alt="Imagem exemplar de yoga/movimento">
+          </div>
+        </div>
+        <div class="cards" style="margin-top: 48px;">
+          <div class="card">
+            <h3>Consciência</h3>
+            <p>Entender os sinais do corpo e perceber hábitos que podem gerar desconforto.</p>
+          </div>
+          <div class="card">
+            <h3>Movimento</h3>
+            <p>Incentivar pequenas pausas e mudanças de posição durante a rotina de estudos.</p>
+          </div>
+          <div class="card">
+            <h3>Prevenção</h3>
+            <p>Levar uma proposta simples, acessível e adaptável à realidade da escola.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÃO / CHAMADA PARA O QUESTIONÁRIO -->
+    <section class="evaluation" id="avaliacao">
+      <div class="container">
+        <div class="section-head" style="max-width: 760px; margin: 0 auto; text-align: center;">
+          <span class="eyebrow">Avaliação</span>
+          <h2>Como está a sua rotina?</h2>
+          <p>Responda de forma sincera. No final, você receberá um resumo educativo dos hábitos que merecem atenção.</p>
+          <div style="margin-top: 28px;">
+            <a href="#questionario" class="btn btn-primary">Fazer questionário</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTURA -->
+    <section id="postura" class="section-reverse">
+      <div class="container">
+        <div class="section-grid" style="margin-bottom: 48px;">
+          <div class="section-image-wrapper">
+            <img class="section-image" src="assets/sections/postura-no-ambiente-escolar.jpeg" alt="Postura no ambiente escolar">
+          </div>
+          <div class="section-text">
+            <span class="eyebrow">Postura no ambiente escolar</span>
+            <h2>Não existe uma posição perfeita o tempo todo.</h2>
+            <p>O mais importante é combinar uma posição confortável com mudanças de postura e momentos de movimento ao longo de sua rotina.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h3>Na cadeira</h3>
+            <ul class="list">
+              <li>Procure apoiar os pés de maneira confortável.</li>
+              <li>Evite permanecer muito tempo na mesma posição.</li>
+              <li>Mantenha o material em uma distância confortável para leitura.</li>
+              <li>Organize cadeira e mesa para que estudar não exija esforço desnecessário.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Enquanto estuda</h3>
+            <ul class="list">
+              <li>Alterne tarefas e posições sempre que possível.</li>
+              <li>Faça pequenas pausas para movimentar braços, pernas e ombros.</li>
+              <li>Observe sinais de tensão e desconforto.</li>
+              <li>Movimento leve e confortável faz parte da prevenção.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSA 15 MINUTOS -->
+    <section class="pause" id="pausa">
+      <div class="container">
+        <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+          <span class="eyebrow">Os 15 Minutos</span>
+          <h2>Faça uma pausa.</h2>
+          <p>Uma sequência educativa de 15 minutos para inserir movimento na sua rotina.</p>
+        </div>
+        <div class="panel" style="max-width:700px;margin:auto">
+          <div class="phase" id="phase" aria-live="polite">Pronto para começar?</div>
+          <div class="timer" id="timer">15:00</div>
+          <div class="progress"><i id="progress"></i></div>
+          <div class="pause-actions">
+            <button class="btn btn-primary" id="pauseBtn" type="button" onclick="alternarPausa()">Iniciar</button>
+            <button class="btn btn-secondary" id="pauseReset" type="button" onclick="reiniciarPausa()" disabled>Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTENDA SEU CORPO -->
+    <section class="science" id="lab">
+      <div class="container">
+        <div class="section-grid" style="margin-bottom: 48px;">
+          <div class="section-text">
+            <span class="eyebrow">Entenda seu corpo</span>
+            <h2>Ciência em linguagem simples.</h2>
+            <p>Um espaço para entender conceitos que conectam corpo, movimento e ambiente escolar.</p>
+          </div>
+          <div class="section-image-wrapper">
+            <img class="section-image" src="assets/sections/entenda-seu-corpo.jpg" alt="Entenda seu corpo">
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Por que sentimos desconforto?</h3>
+            <p>Diferentes fatores da rotina podem contribuir para tensão e desconforto. Observar padrões é um primeiro passo para cuidar melhor do corpo.</p>
+          </div>
+          <div class="card">
+            <h3>O que é ergonomia?</h3>
+            <p>É a área que busca adaptar atividades, ambientes e condições às características e necessidades das pessoas.</p>
+          </div>
+          <div class="card">
+            <h3>Onde entra a fisioterapia?</h3>
+            <p>A fisioterapia pode atuar na promoção da saúde, prevenção, avaliação e tratamento, conforme a necessidade e a orientação profissional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPAÇO DE VÍDEO (FISIOTERAPIA) -->
+    <section class="video-section" id="video">
+      <div class="container">
+        <div class="section-head" style="max-width: 760px; margin: 0 auto 32px; text-align: center;">
+          <span class="eyebrow">Espaço de vídeo</span>
+          <h2>A fisioterapia em movimento.</h2>
+          <p>Assista ao vídeo e veja, na prática, como a fisioterapia ajuda a cuidar da postura, do movimento e da prevenção no dia a dia escolar.</p>
+        </div>
+        <div class="panel" style="max-width: 900px; margin: 0 auto;">
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline src="https://fisiomind-lifequality.netlify.app/assets/videos/espaco-de-video.MOV">
+              Seu navegador não suporta a reprodução de vídeo.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section id="equipe">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Nossa equipe</span>
+          <h2>Quem faz o FisioMind acontecer.</h2>
+          <p>Projeto desenvolvido pela equipe do Viver Ciências.</p>
+        </div>
+        <div class="team">
+          <div class="person">Ana Lúcia</div>
+          <div class="person">Iago Victor</div>
+          <div class="person">Joana Beatriz</div>
+          <div class="person">João Pedro</div>
+          <div class="person">Kauê Henrique</div>
+          <div class="person">Laila Gabrielly</div>
+          <div class="person">Laura Mota</div>
+          <div class="person">Maria Gabriela</div>
+          <div class="person">Rikelme Marciel</div>
+          <div class="person">Tamara Kelly</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- "PÁGINA" DO QUESTIONÁRIO (alternada via JS, sem recarregar) -->
+  <main id="form-view" style="display:none">
+    <section class="evaluation" id="form-section" style="padding: 40px 0 80px;">
+      <div class="container">
+        <div class="quiz">
+          <!-- Questão 1 -->
+          <div class="question">
+            <strong>1. Você sente dor ou desconforto nas costas durante ou depois das aulas?</strong>
+            <div class="options">
+              <button type="button" class="option" onclick="selectOption(this, 'q1', 'Nunca')">Nunca</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q1', 'Às vezes')">Às vezes</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q1', 'Frequentemente')">Frequentemente</button>
+            </div>
+          </div>
+
+          <!-- Questão 2 -->
+          <div class="question">
+            <strong>2. Quanto tempo você costuma permanecer sentado sem levantar?</strong>
+            <div class="options">
+              <button type="button" class="option" onclick="selectOption(this, 'q2', 'Até 30 min')">Até 30 min</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q2', '30–60 min')">30–60 min</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q2', 'Mais de 1 hora')">Mais de 1 hora</button>
+            </div>
+          </div>
+
+          <!-- Questão 3 -->
+          <div class="question">
+            <strong>3. Você sente tensão no pescoço ou nos ombros?</strong>
+            <div class="options">
+              <button type="button" class="option" onclick="selectOption(this, 'q3', 'Não')">Não</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q3', 'Às vezes')">Às vezes</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q3', 'Sim, frequentemente')">Sim, frequentemente</button>
+            </div>
+          </div>
+
+          <!-- Questão 4 -->
+          <div class="question">
+            <strong>4. Você costuma mudar de posição durante as aulas?</strong>
+            <div class="options">
+              <button type="button" class="option" onclick="selectOption(this, 'q4', 'Sim')">Sim</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q4', 'Às vezes')">Às vezes</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q4', 'Quase nunca')">Quase nunca</button>
+            </div>
+          </div>
+
+          <!-- Questão 5 -->
+          <div class="question">
+            <strong>5. Você pratica alguma atividade física?</strong>
+            <div class="options">
+              <button type="button" class="option" onclick="selectOption(this, 'q5', 'Sim, regularmente')">Sim, regularmente</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q5', 'Às vezes')">Às vezes</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q5', 'Quase nunca')">Quase nunca</button>
+            </div>
+          </div>
+
+          <!-- Questão 6 (Escala 0 a 10) -->
+          <div class="question">
+            <strong>6. De 0 a 10, quanto desconforto você sente atualmente?</strong>
+            <div class="scale">
+              <button type="button" onclick="selectScale(this, 'q6', 0)">0</button>
+              <button type="button" onclick="selectScale(this, 'q6', 1)">1</button>
+              <button type="button" onclick="selectScale(this, 'q6', 2)">2</button>
+              <button type="button" onclick="selectScale(this, 'q6', 3)">3</button>
+              <button type="button" onclick="selectScale(this, 'q6', 4)">4</button>
+              <button type="button" onclick="selectScale(this, 'q6', 5)">5</button>
+              <button type="button" onclick="selectScale(this, 'q6', 6)">6</button>
+              <button type="button" onclick="selectScale(this, 'q6', 7)">7</button>
+              <button type="button" onclick="selectScale(this, 'q6', 8)">8</button>
+              <button type="button" onclick="selectScale(this, 'q6', 9)">9</button>
+              <button type="button" onclick="selectScale(this, 'q6', 10)">10</button>
+            </div>
+          </div>
+
+          <!-- Questão 7 -->
+          <div class="question">
+            <strong>7. Você faz pausas para se movimentar durante os estudos?</strong>
+            <div class="options">
+              <button type="button" class="option" onclick="selectOption(this, 'q7', 'Sim')">Sim</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q7', 'Às vezes')">Às vezes</button>
+              <button type="button" class="option" onclick="selectOption(this, 'q7', 'Quase nunca')">Quase nunca</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" style="margin-top:18px; width:100%;" onclick="submitQuiz()">Ver meu resultado</button>
+          
+          <div class="result" id="result">
+            <h3 id="resultTitle">Seu resumo</h3>
+            <p id="resultText"></p>
+            <div class="tags" id="tags"></div>
+            <p style="margin-top: 16px;"><strong>Próximo passo:</strong> experimente a <a href="#pausa" style="color:var(--green-primary); font-weight:800">Pausa de 15 minutos</a>.</p>
+            <p class="notice">Este resultado é educativo e não substitui avaliação médica ou fisioterapêutica. Se houver dor intensa, persistente ou outros sintomas preocupantes, procure um profissional de saúde.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container footer-grid">
+      <div><small>Viver Ciências • Projeto educacional</small></div>
+    </div>
+  </footer>
+
+  <!-- VOLTAR AO TOPO -->
+  <button class="backtop" onclick="window.scrollTo({top:0})" aria-label="Voltar ao topo">↑</button>
+
+  <!-- SCRIPTS -->
+  <script>
+// ==========================================
+// 1. LÓGICA DO QUESTIONÁRIO (AVALIAÇÃO)
+// ==========================================
+const answers = {};
+
+function selectOption(button, questionKey, value) {
+  answers[questionKey] = value;
+  const buttons = button.parentElement.querySelectorAll('.option');
+  buttons.forEach(btn => btn.classList.remove('selected'));
+  button.classList.add('selected');
+}
+
+function selectScale(button, questionKey, value) {
+  answers[questionKey] = value;
+  const buttons = button.parentElement.querySelectorAll('button');
+  buttons.forEach(btn => btn.classList.remove('selected'));
+  button.classList.add('selected');
+}
+
+function submitQuiz() {
+  const keys = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'];
+  
+  if (keys.some(k => answers[k] === undefined)) {
+    alert('Por favor, responda todas as perguntas para ver o seu resumo.');
+    return;
+  }
+
+  let attention = 0;
+  if (answers.q1 !== 'Nunca') attention++;
+  if (answers.q2 === 'Mais de 1 hora') attention++;
+  if (answers.q3 !== 'Não') attention++;
+  if (answers.q4 === 'Quase nunca') attention++;
+  if (answers.q5 === 'Quase nunca') attention++;
+  if (Number(answers.q6) >= 4) attention++;
+  if (answers.q7 === 'Quase nunca') attention++;
+
+  const result = document.getElementById('result');
+  const title = document.getElementById('resultTitle');
+  const text = document.getElementById('resultText');
+  const tags = document.getElementById('tags');
+  
+  tags.innerHTML = '';
+
+  if (attention <= 2) {
+    title.textContent = 'Sua rotina aparenta ter bons sinais';
+    text.textContent = 'Você apresenta poucos fatores de atenção nas respostas. Continue observando seu corpo e mantenha momentos de movimento ao longo do dia.';
+  } else if (attention <= 4) {
+    title.textContent = 'Sua rotina merece atenção';
+    text.textContent = 'Alguns hábitos podem ser melhorados. Pequenas mudanças, como variar a posição e fazer pausas de movimento, podem ajudar na consciência corporal.';
+  } else {
+    title.textContent = 'Hora de olhar com mais cuidado para sua rotina';
+    text.textContent = 'Suas respostas indicam vários pontos que merecem atenção. Use o FisioMind como um convite para mudar hábitos e, se houver dores persistentes, procure um profissional de saúde.';
+  }
+
+  const labels = [];
+  if (answers.q2 === 'Mais de 1 hora') labels.push('Muito tempo sentado');
+  if (answers.q3 !== 'Não') labels.push('Tensão em pescoço/ombros');
+  if (answers.q4 === 'Quase nunca') labels.push('Pouca variação de posição');
+  if (answers.q7 === 'Quase nunca') labels.push('Poucas pausas');
+  if (Number(answers.q6) >= 4) labels.push('Desconforto ≥ 4/10');
+
+  labels.forEach(x => {
+    tags.innerHTML += `<span class="tag">${x}</span>`;
+  });
+
+  result.style.display = 'block';
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ==========================================
+// 2. TEMPORIZADOR DE 15 MINUTOS E EXERCÍCIOS
+// ==========================================
+// Baseado em horário real (Date.now), então não "deriva" nem se perde
+// com cliques rápidos, troca de aba ou throttling do navegador.
+// Não depende de internet: o dia da semana vem do relógio do aparelho.
+const PAUSA_TOTAL_MS = 15 * 60 * 1000; // 15 minutos
+const PAUSA_PASSO_MS = 25 * 1000;      // troca de exercício a cada 25 s
+
+const nomesDias = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+
+// Listas de exercícios diferentes para cada dia da semana
+const exerciciosPorDia = {
+  "Domingo": [
+    "Rotação suave dos ombros para trás",
+    "Inclinação lateral da cabeça para aliviar o pescoço",
+    "Pisque rapidamente e olhe para longe para relaxar os olhos",
+    "Entrelace os dedos e estique os braços à frente"
+  ],
+  "Segunda": [
+    "Rotação de pescoço para soltar a tensão",
+    "Alongamento de braços na mesa",
+    "Gire os ombros para trás lentamente",
+    "Respire fundo pelo nariz e expire devagar"
+  ],
+  "Terça": [
+    "Elevação de ombros, segure por 3 segundos e solte",
+    "Extensão de punhos e dedos",
+    "Alongue o pescoço inclinando de lado",
+    "Mude o foco visual olhando para longe"
+  ],
+  "Quarta": [
+    "Alongamento lateral do tronco (sentado na cadeira)",
+    "Rotação suave de tornozelos",
+    "Abra e feche as mãos rapidamente para ativar a circulação",
+    "Respire fundo e corrija a postura"
+  ],
+  "Quinta": [
+    "Puxada de ombros para trás abrindo o peito",
+    "Alongamento do pescoço para frente",
+    "Movimente os olhos em círculos para descansar a vista",
+    "Estique os braços para cima"
+  ],
+  "Sexta": [
+    "Rotação de pulsos para soltar as articulações",
+    "Respiração profunda com postura ereta",
+    "Relaxe a mandíbula e a face",
+    "Suba os ombros em direção às orelhas inspirando fundo, solte o ar, relaxe e repita."
+  ],
+  "Sábado": [
+    "Incline a cabeça levemente para cada lado.",
+    "Estique o braço para frente com a palma aberta e puxe os dedos levemente para trás.",
+    "Respire e expire fundo algumas vezes de olhos fechados"
+  ]
+};
+
+// Estado único da pausa: 'parado' | 'rodando' | 'pausado' | 'concluido'
+const pausa = {
+  estado: 'parado',
+  restanteMs: PAUSA_TOTAL_MS,
+  fimEm: 0,
+  tick: null,
+  faseTimer: null,
+  lista: [],
+  indice: -1
+};
+
+// Troca o texto da fase; qualquer troca anterior pendente é cancelada
+function setFase(texto, animar) {
+  const el = document.getElementById('phase');
+  if (!el) return;
+  clearTimeout(pausa.faseTimer);
+  if (!animar) {
+    el.style.opacity = '1';
+    el.textContent = texto;
+    return;
+  }
+  el.style.transition = 'opacity 0.3s ease';
+  el.style.opacity = '0';
+  pausa.faseTimer = setTimeout(() => {
+    el.textContent = texto;
+    el.style.opacity = '1';
+  }, 300);
+}
+
+// Desenha timer, barra de progresso e botões a partir do estado
+function renderPausa() {
+  const seg = Math.ceil(pausa.restanteMs / 1000);
+  const m = String(Math.floor(seg / 60)).padStart(2, '0');
+  const s = String(seg % 60).padStart(2, '0');
+
+  const timerEl = document.getElementById('timer');
+  if (timerEl) timerEl.textContent = `${m}:${s}`;
+
+  const progressEl = document.getElementById('progress');
+  if (progressEl) {
+    const pct = (1 - pausa.restanteMs / PAUSA_TOTAL_MS) * 100;
+    progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }
+
+  const btn = document.getElementById('pauseBtn');
+  if (btn) {
+    btn.textContent = {
+      parado: 'Iniciar',
+      rodando: 'Pausar',
+      pausado: 'Continuar',
+      concluido: 'Recomeçar'
+    }[pausa.estado];
+  }
+
+  const resetBtn = document.getElementById('pauseReset');
+  if (resetBtn) resetBtn.disabled = (pausa.estado === 'parado');
+}
+
+// O exercício é calculado pelo tempo decorrido (sem um segundo timer)
+function atualizarExercicio() {
+  if (!pausa.lista.length) return;
+  const decorrido = PAUSA_TOTAL_MS - pausa.restanteMs;
+  const idx = Math.floor(decorrido / PAUSA_PASSO_MS) % pausa.lista.length;
+  if (idx !== pausa.indice) {
+    pausa.indice = idx;
+    setFase(pausa.lista[idx], true);
+  }
+}
+
+function pausaTick() {
+  pausa.restanteMs = Math.max(0, pausa.fimEm - Date.now());
+  if (pausa.restanteMs <= 0) {
+    concluirPausa();
+    return;
+  }
+  atualizarExercicio();
+  renderPausa();
+}
+
+function pararRelogio() {
+  clearInterval(pausa.tick);
+  pausa.tick = null;
+}
+
+function iniciarPausa() {
+  if (pausa.estado === 'rodando') return;
+
+  if (pausa.estado === 'parado' || pausa.estado === 'concluido') {
+    pausa.restanteMs = PAUSA_TOTAL_MS;
+    pausa.lista = exerciciosPorDia[nomesDias[new Date().getDay()]] || exerciciosPorDia["Segunda"];
+    pausa.indice = -1;
+  }
+
+  pausa.estado = 'rodando';
+  pausa.fimEm = Date.now() + pausa.restanteMs;
+  pararRelogio(); // garante que nunca existam dois relógios ao mesmo tempo
+  pausa.tick = setInterval(pausaTick, 250);
+  atualizarExercicio();
+  renderPausa();
+}
+
+function pausarPausa() {
+  if (pausa.estado !== 'rodando') return;
+  pararRelogio();
+  pausa.restanteMs = Math.max(0, pausa.fimEm - Date.now());
+  pausa.estado = 'pausado';
+  renderPausa();
+}
+
+function concluirPausa() {
+  pararRelogio();
+  pausa.estado = 'concluido';
+  pausa.restanteMs = 0;
+  setFase('Pausa de 15 minutos concluída. Seu corpo agradece!', true);
+  renderPausa();
+}
+
+function reiniciarPausa() {
+  pararRelogio();
+  pausa.estado = 'parado';
+  pausa.restanteMs = PAUSA_TOTAL_MS;
+  pausa.lista = [];
+  pausa.indice = -1;
+  setFase('Pronto para começar?', false);
+  renderPausa();
+}
+
+// Botão principal: alterna entre iniciar/continuar e pausar
+function alternarPausa() {
+  if (pausa.estado === 'rodando') pausarPausa();
+  else iniciarPausa();
+}
+
+// Ao voltar para a aba, sincroniza na hora (o navegador atrasa timers em segundo plano)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && pausa.estado === 'rodando') pausaTick();
+});
+
+document.addEventListener('DOMContentLoaded', renderPausa);
+
+
+// ==========================================
+// 3. OUTRAS FUNÇÕES (MENU)
+// ==========================================
+function toggleMenu() {
+  const navlinks = document.getElementById('navlinks');
+  if (navlinks) {
+    navlinks.classList.toggle('open');
+  }
+}
+
+// ==========================================
+// 3.1 NAVEGAÇÃO ENTRE "PÁGINAS" (principal x questionário) VIA JS
+// ==========================================
+let vistaAtual = 'main';
+let scrollAnterior = 0;
+const tituloOriginal = document.title;
+
+function mostrarVista(vista) {
+  const main = document.getElementById('main-view');
+  const form = document.getElementById('form-view');
+  if (!main || !form || vista === vistaAtual) return;
+
+  const navlinks = document.getElementById('navlinks');
+  if (navlinks) navlinks.classList.remove('open');
+
+  if (vista === 'form') {
+    scrollAnterior = window.scrollY;
+    main.style.display = 'none';
+    form.style.display = 'block';
+    document.title = 'Questionário — FisioMind';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else {
+    form.style.display = 'none';
+    main.style.display = '';
+    document.title = tituloOriginal;
+    // volta para a âncora pedida (#avaliacao, #pausa, ...) ou para onde estava
+    const alvo = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (alvo) alvo.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else window.scrollTo({ top: scrollAnterior, behavior: 'instant' });
+  }
+  vistaAtual = vista;
+}
+
+function rotear() {
+  mostrarVista(location.hash === '#questionario' ? 'form' : 'main');
+}
+
+window.addEventListener('hashchange', rotear);
+document.addEventListener('DOMContentLoaded', rotear);
+
+// ==========================================
+// 4. ANIMAÇÕES DE FADE-IN (INTERSECTION OBSERVER)
+// ==========================================
+document.addEventListener("DOMContentLoaded", function() {
+  const elementsToAnimate = document.querySelectorAll("section, .card, .panel, .section-head");
+
+  elementsToAnimate.forEach(el => {
+    el.classList.add("fade-up");
+  });
+
+  const observerOptions = {
+    root: null,
+    rootMargin: "0px",
+    threshold: 0.15
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      } else {
+        entry.target.classList.remove("visible");
+      }
+    });
+  }, observerOptions);
+
+  elementsToAnimate.forEach(el => {
+    observer.observe(el);
+  });
+});
+  </script>
+</body>
+</html>
